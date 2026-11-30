@@ -13,11 +13,13 @@ ENTRY = "I fixed the flaky test with a sleep; now it fails on a more relaxed sch
 
 
 def validate_entry(text: str) -> None:
-    """Require 1-140 characters and at least one non-whitespace character."""
+    """Require 1-140 characters, one line, and at least one non-whitespace character."""
     if not 1 <= len(text) <= 140 or not text.strip():
         raise ValueError(
             "Entry must be 1-140 characters long and include non-whitespace text"
         )
+    if "\n" in text or "\r" in text:
+        raise ValueError("Entry must be a single line")
 
 
 def main() -> None:
